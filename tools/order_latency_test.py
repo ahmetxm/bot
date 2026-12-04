@@ -745,7 +745,7 @@ def write_measured_variants(measured: dict, tag: str) -> Optional[Path]:
         if "cancel_latency" in v and measured.get("cancel_latency_s"):
             v["cancel_latency"] = measured["cancel_latency_s"]
     out = ROOT / "variants" / f"measured_{tag}.json"
-    out.write_text(json.dumps(src, indent=1))
+    out.write_text(json.dumps(src, indent=1), encoding="utf-8")
     return out
 
 
@@ -901,8 +901,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     out = run_live(args) if args.live else run_probe(args)
     rep = ROOT / "reports" / f"order_latency_{out['mode']}_{args.tag}"
-    rep.with_suffix(".json").write_text(json.dumps(out, indent=1, default=str))
-    rep.with_suffix(".md").write_text(report_md(out))
+    rep.with_suffix(".json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
+    rep.with_suffix(".md").write_text(report_md(out), encoding="utf-8")
     print(f"report: {rep.with_suffix('.md')}")
     if out["mode"] == "live":
         p = write_measured_variants(out["summary"]["measured_for_paper"], args.tag)
